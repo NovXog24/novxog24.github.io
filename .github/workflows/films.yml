@@ -1,0 +1,40 @@
+name: films
+# Puts the films of the branch "films" on the release page, with checksums and a signed proof that they come from this repository.
+# New films: push them to that branch, then raise the number in TAG here.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: films-1
+    steps:
+      - name: Are these films out already?
+        id: films
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --silent 2> /dev/null; then new=no; else new=yes; fi
+          echo "new=$new" | tee -a "$GITHUB_OUTPUT"
+      - if: steps.films.outputs.new == 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: films
+          persist-credentials: false
+      - if: steps.films.outputs.new == 'yes'
+        run: sha256sum --check --strict SHA256SUMS.txt
+      - if: steps.films.outputs.new == 'yes'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: SHA256SUMS.txt
+      - name: Put the films on the release page
+        if: steps.films.outputs.new == 'yes'
+        run: gh release create "$TAG" ./*.mp4 SHA256SUMS.txt --target "$GITHUB_SHA" --title "Films without words" --notes-file README.md --latest
