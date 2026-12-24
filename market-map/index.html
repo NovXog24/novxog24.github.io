@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Market Map: try it in your browser</title>
+<meta name="description" content="The world's markets on one screen: 247 stocks, the largest coins, 250 countries. This demo runs with made-up prices. The real map is free and runs on your own computer.">
+<meta name="author" content="Novid Atkinson">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/countries.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://novxog24.github.io/market-map/">
+<meta property="og:title" content="World Market Map: try it in your browser">
+<meta property="og:description" content="The world's markets on one screen: 247 stocks, the largest coins, 250 countries. This demo runs with made-up prices. The real map is free and runs on your own computer.">
+<meta property="og:url" content="https://novxog24.github.io/market-map/">
+<meta property="og:image" content="https://novxog24.github.io/market-map/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-demo="true">
+<p class="demo" role="note">DEMO: every price on this page is made up. Country figures are real (World Bank). <a href="https://github.com/NovXog24/world-market-map#start-it">Get the real map, free</a></p>
+<main id="main"></main>
+<footer>
+<p>World Market Map by <a href="https://github.com/NovXog24" rel="noopener">Novid Atkinson</a>, Uncommon Eco. <a href="https://github.com/NovXog24/world-market-map" rel="noopener">Free software</a> under the GNU AGPL-3.0. The real one runs on your own computer.</p>
+<p>Prices: Yahoo Finance through yfinance (unofficial, delayed). Crypto: CoinGecko. Charts: <a href="https://www.tradingview.com/" rel="noopener">TradingView</a> Lightweight Charts. Country data: World Bank, mledoze/world-countries, Natural Earth. Exchange rates: <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+<p>For learning and research. It can be late or wrong, and nothing here is advice to buy or sell anything.</p>
+<p>Licenses of the parts inside: <a href="vendor/licenses/d3-array.txt">d3-array</a>, <a href="vendor/licenses/d3-geo.txt">d3-geo</a>, <a href="vendor/licenses/lightweight-charts.txt">lightweight-charts</a>, <a href="vendor/licenses/topojson-client.txt">topojson-client</a>, <a href="vendor/licenses/world-atlas.txt">world-atlas</a>, <a href="vendor/licenses/world-countries.txt">world-countries</a></p>
+</footer>
+<script src="vendor/lightweight-charts.js"></script>
+<script src="vendor/world/d3-array.min.js"></script>
+<script src="vendor/world/d3-geo.min.js"></script>
+<script src="vendor/world/topojson-client.min.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/market-map.js"></script>
+<script src="js/countries.js"></script>
+<script src="js/views.js"></script>
+</body>
+</html>

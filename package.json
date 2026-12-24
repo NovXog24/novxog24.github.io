@@ -1,0 +1,7 @@
+{
+  "name": "novxog24.github.io",
+  "private": true,
+  "description": "Website of Novid Atkinson. js/stage.js is built from src/ with: npm ci && npm run build",
+  "scripts": { "build": "esbuild src/stage.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=js/stage.js" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
