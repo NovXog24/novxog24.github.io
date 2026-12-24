@@ -1,0 +1,27 @@
+name: films
+# A tag such as films-1 puts the films on the release page, with checksums and a signed proof that they come from this repository.
+on:
+  push:
+    tags: ["films-*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check --strict SHA256SUMS.txt
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: SHA256SUMS.txt
+      - name: Put the films on the release page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ./*.mp4 SHA256SUMS.txt --title "Films without words" --notes-file README.md --verify-tag --latest
